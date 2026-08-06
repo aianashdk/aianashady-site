@@ -442,7 +442,7 @@ footer .sub{color:var(--muted); font-size:1.02rem; max-width:52ch; margin-bottom
         <li>Stood up the team's <b>MCP layer</b> with blast-radius isolation — read-only diagnostic servers split from mutating operations gated behind plan review and PR approval — cutting routine copy-paste triage <b>~70–80%</b>.</li>
         <li>Core engineer on a 6-person platform team serving 50+ developers; migrated <b>30 EKS environments</b> off CloudFormation onto custom Terraform modules and cut over to IPv6-primary nodes, saving <b>$180K+/yr</b>.</li>
         <li>Built guardrails for an AI-powered incident-response agent — autonomous diagnosis and Slack alerting, with human approval enforced at the IAM level for anything touching production.</li>
-        <li>Onboarded a backend service to an IPv6-only-egress EKS cluster; a custom test client isolated a <b>3–5s latency tax</b> on a card-authorization dependency and brought it to ~150–250ms.</li>
+        <li>Stood up cert-manager, external-dns, and the AWS Secrets Manager CSI driver as the team's <b>shared cluster-services layer</b>, then converted 3 app teams off hardcoded hostnames, plain K8s Secrets, and manual/HTTP-only certs — <b>100% adoption</b>, zero manual patterns left on main.</li>
         <li>Built a Claude Code diagnostic skill on the team's EFK stack to parse noisy logs and flag recurring failure patterns — cut OOMKill troubleshooting by ~20–25 minutes.</li>
       </ul>
     </div>
@@ -529,7 +529,7 @@ footer .sub{color:var(--muted); font-size:1.02rem; max-width:52ch; margin-bottom
     <div class="pgrid">
       <div class="pc"><div class="t">SAMSARA</div><h4>EFK stack + Claude Code diagnostics</h4><p>A skill that scans noisy logs for known-shape failures and proposes a hypothesis — caught a memory-leak/OOMKill pattern in under a minute, saving ~20–25 min on a live incident. Daily use by 4 of 6 engineers.</p></div>
       <div class="pc"><div class="t">SAMSARA</div><h4>Incident-response agent, autonomy boundary</h4><p>Diagnoses and posts to Slack unprompted; opening a PR is the human checkpoint. Live mutation is blocked at the IAM level — proven by deliberately trying to break it across production accounts.</p></div>
-      <div class="pc"><div class="t">SAMSARA</div><h4>IPv6-only egress latency fix</h4><p>An independent test client isolated a 3–5 second latency tax on a card-authorization dependency and brought it down to ~150–250ms before it shipped broadly.</p></div>
+      <div class="pc"><div class="t">SAMSARA</div><h4>Shared cluster-services layer</h4><p>Stood up cert-manager, external-dns, and the Secrets Manager CSI driver, then migrated 3 app teams off hardcoded hosts, plain K8s Secrets, and manual certs — 100% adoption, zero manual patterns left on main.</p></div>
       <div class="pc"><div class="t">RAMP</div><h4>Cross-region RDS disaster recovery</h4><p>Terraform-defined AWS Backup with cross-region copy for the business-critical Postgres/Aurora fleet — validated by a real quarterly restore drill. ~30–45 min RTO, ~24h RPO.</p></div>
       <div class="pc"><div class="t">RAMP</div><h4>First SLO + observability stack</h4><p>Prometheus, Grafana and Alertmanager from scratch, and the platform's first SLO: 99.5% over a rolling 28-day window with multi-window burn-rate alerting.</p></div>
       <div class="pc"><div class="t">RAMP</div><h4>Alerting &amp; on-call ownership</h4><p>Grouping, inhibition and retuned evaluation windows cut Slack alert volume ~60% and false positives from ~25% to under 5% — without the real incident rate moving.</p></div>
@@ -607,7 +607,7 @@ footer .sub{color:var(--muted); font-size:1.02rem; max-width:52ch; margin-bottom
   var GHOSTS = [
     {c:9,  r:5, color:'#FF6B8A', label:'OOMKill',        fact:'Memory-leak OOMKill pattern — the EFK diagnostic skill flagged it in under a minute, saving ~20–25 min of log-diving.'},
     {c:11, r:5, color:'#7CE0C0', label:'Alert storm',    fact:'One root cause fanning out into 4–5 alerts — grouping and inhibition cut Slack noise ~60%, false positives to under 5%.'},
-    {c:10, r:5, color:'#C79BFF', label:'Latency spike',  fact:'A 3–5 second tax on a card-authorization call over IPv6-only egress — forced through NAT64, down to ~150–250ms.'}
+    {c:10, r:5, color:'#C79BFF', label:'Manual sprawl',  fact:'Manual TLS, hardcoded DNS, plain K8s Secrets across 3 app teams — cut over to cert-manager, external-dns, Secrets Manager CSI.'}
   ];
 
   var ICONS = {
