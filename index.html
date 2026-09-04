@@ -20,7 +20,7 @@
   --pellet:#FFD84D;
   --ink:#EDF3FF;
   --muted:#7C8DB0;
-  --muted-2:#56658A;
+  --muted-2:#7281A7;
   --line:#152341;
   --line-2:#22345C;
   --display:'Archivo', 'Arial Black', 'Helvetica Neue', sans-serif;
@@ -383,7 +383,7 @@ footer .sub{color:var(--muted); font-size:1.02rem; max-width:52ch; margin-bottom
         <span>HIGH SCORE <i>ZERO ROLLBACKS</i></span>
       </div>
       <h1 class="headline">I run production. Then I teach <em>agents</em> to run it with me.</h1>
-      <p class="lede">Platform engineer across <b>AWS, Kubernetes and Terraform</b>, with five years spent turning fragile, manual infrastructure into boring, self-serve platforms. More recently I’ve been building the agentic layer on top of it — Claude Code, custom skills, MCP servers — and holding it to the same review standard as any production change.</p>
+      <p class="lede">Platform engineer across <b>AWS, Kubernetes and Terraform</b>, with five years spent turning fragile, manual infrastructure into boring, self-serve platforms. More recently I've been building the agentic layer on top of it — custom agent skills and MCP integrations across <b>Claude Code and Codex</b> — and holding it to the same review standard as any production change.</p>
       <div class="cta-row">
         <a href="#arcade" class="btn btn-p">Play the stack ▸</a>
         <a href="#work" class="btn btn-g">Read the case studies</a>
@@ -415,11 +415,11 @@ footer .sub{color:var(--muted); font-size:1.02rem; max-width:52ch; margin-bottom
 
 <div class="scores">
   <div class="wrap scores-in">
+    <div class="score"><div class="n">$80K+</div><div class="l">saved per year on NAT + public IPv4 — 30 EKS environments, zero rollbacks</div></div>
+    <div class="score"><div class="n">300+</div><div class="l">spec gaps and defects caught before merge last quarter — every PR, 50 repos</div></div>
     <div class="score"><div class="n">65+</div><div class="l">static AWS credentials eliminated — Vault dynamic secrets, 20-min TTL</div></div>
-    <div class="score"><div class="n">30</div><div class="l">production EKS environments migrated off CloudFormation to Terraform</div></div>
-    <div class="score"><div class="n">70–80%</div><div class="l">less manual triage once the team's MCP layer shipped</div></div>
     <div class="score"><div class="n">&lt;2 min</div><div class="l">pending-pod wait after a load spike, down from ~20–30 min</div></div>
-    <div class="score"><div class="n">~60%</div><div class="l">cut in alert noise, with the real incident rate unchanged</div></div>
+    <div class="score"><div class="n">~60%</div><div class="l">cut in alert noise — 40–50 a week down to 15–20 — real incidents still caught</div></div>
   </div>
 </div>
 
@@ -479,11 +479,11 @@ footer .sub{color:var(--muted); font-size:1.02rem; max-width:52ch; margin-bottom
         <div class="co">Samsara</div>
       </div>
       <ul>
-        <li>Stood up the team's <b>MCP layer</b> with blast-radius isolation: read-only diagnostic servers split from mutating operations, gated behind plan review and PR approval. Cut routine copy-paste triage <b>~70–80%</b>.</li>
-        <li>Core engineer on a 6-person platform team serving 50+ developers. Migrated <b>30 EKS environments</b> off CloudFormation onto custom Terraform modules and moved them to IPv6-primary nodes — saved <b>~$70K/yr</b> in NAT gateway and public IPv4 costs.</li>
-        <li>Built a platform-wide <b>Argo Rollouts</b> canary gate with Prometheus-based automated analysis — auto-aborts before a regression reaches full traffic, no page. Adopted across all 10 product teams.</li>
-        <li>Stood up cert-manager, external-dns, and the AWS Secrets Manager CSI driver as the team's <b>shared cluster-services layer</b>. Converted 3 app teams off hardcoded hostnames, plain K8s Secrets, and manual/HTTP-only certs — <b>100% adoption</b>, zero manual patterns left on main.</li>
-        <li>Built a Claude Code diagnostic skill on the team's EFK stack to parse noisy logs and flag recurring failure patterns. Cut OOMKill troubleshooting by ~20–25 minutes.</li>
+        <li>Core engineer on a 6-person platform team serving 50+ developers. Migrated <b>30 EKS environments</b> off CloudFormation onto custom Terraform modules and moved them to IPv6-primary nodes — eliminating NAT gateway and public IPv4 costs to save <b>$80K+/yr</b>, with zero rollbacks.</li>
+        <li>Built agent skills and a <b>GitHub Action</b> that catch spec gaps and defects before merge — <b>300+ caught last quarter</b>, across every PR in 50 repos.</li>
+        <li>Standardized TLS, DNS, and secrets across 3 app teams onto <b>cert-manager and Secrets Manager CSI</b>, retiring manual certs and hardcoded secrets.</li>
+        <li>Built a least-privilege <b>MCP platform</b> for Claude Code — read-only observability, on-request infrastructure provisioning, and human-approved incident response — cutting how much triage still means copy-pasting into Slack.</li>
+        <li>Migrated production Kubernetes clusters off Cluster Autoscaler onto <b>Karpenter</b> — load-spike pod scheduling dropped from ~20–30 min to under 2 min.</li>
       </ul>
     </div>
 
@@ -494,11 +494,10 @@ footer .sub{color:var(--muted); font-size:1.02rem; max-width:52ch; margin-bottom
         <div class="co">Ramp</div>
       </div>
       <ul>
+        <li>Stood up cross-region disaster recovery for business-critical Aurora PostgreSQL with Terraform-defined AWS Backup — validated to a <b>30–45 minute RTO</b> through quarterly restore drills with automated checks.</li>
+        <li>Tuned AWS and Kubernetes alert routing and thresholds, cutting noise <b>~60%</b> — from 40–50 a week down to 15–20 — without losing real incident detection.</li>
         <li>Eliminated 65+ static AWS credentials from CI/CD, moving to HashiCorp <b>Vault</b> dynamic secrets via GitHub OIDC — credential lifetime cut to a 20-minute TTL.</li>
-        <li>Migrated production EKS from Cluster Autoscaler to <b>Karpenter</b>, wiring provisioning to real pending-pod pressure. Load-spike scheduling latency dropped from 20–30 minutes to under 2, with steady-state compute cost down 15–25%.</li>
-        <li>Stood up cross-region disaster recovery for production Aurora PostgreSQL with Terraform and AWS Backup. Validated to a <b>30–45 minute RTO</b> through quarterly restore drills with automated integrity checks.</li>
-        <li>Owned AWS and Kubernetes alerting: grouping, inhibition, and evaluation-window tuning cut alert noise <b>~60%</b> and false positives from ~25% to under 5% — the real incident rate didn't move.</li>
-        <li>Shipped a parallel AMI/EC2 deployment path beside the containerized one — EKS took ~2–3x less operational effort, confirming the container-first call.</li>
+        <li>Replaced Datadog with self-managed <b>Prometheus and Grafana</b> for non-critical environments, cutting monitoring spend by <b>~$100K/yr</b>.</li>
       </ul>
     </div>
   </div>
@@ -515,21 +514,20 @@ footer .sub{color:var(--muted); font-size:1.02rem; max-width:52ch; margin-bottom
     <details class="case">
       <summary>
         <div class="case-head">
-          <div class="tag"><b>SAMSARA</b> · 2025</div>
-          <h3>The team's MCP layer — safe hands on the platform</h3>
+          <div class="tag"><b>SAMSARA</b> · 2024–Present</div>
+          <h3>A least-privilege MCP platform for Claude Code</h3>
         </div>
         <span class="case-ind" aria-hidden="true"></span>
       </summary>
       <div class="case-body">
-        <p class="ol">Across 10 product AWS accounts, triage meant a human pulling <code>kubectl</code> or a Grafana panel and pasting it into Slack. I built a read-only data server and a cluster-hosted mutating server, each behind its own enforced auth boundary, so Claude Code can query the platform directly.</p>
+        <p class="ol">A lot of triage still meant pulling <code>kubectl</code> output or a Grafana panel and pasting it into Slack. I built a least-privilege MCP platform so Claude Code can query the platform directly — a read-only server for observability, a separate on-request server for infrastructure provisioning, and incident response that stops at a human approval before anything mutates.</p>
         <div class="ba">
-          <div class="before"><div class="k">Before</div><div class="v">Manual kubectl / Grafana copy-paste for every triage question, in every account.</div></div>
-          <div class="after"><div class="k">After</div><div class="v">70–80% of routine triage never leaves the agent — 3 of 6 engineers, in regular use.</div></div>
+          <div class="before"><div class="k">Before</div><div class="v">Manual kubectl / Grafana copy-paste for routine triage questions.</div></div>
+          <div class="after"><div class="k">After</div><div class="v">Claude Code handles the read-only lookups directly; provisioning is on request, and incident response ships only after a human approves.</div></div>
         </div>
         <div class="pts">
-          <div><b>Two auth boundaries</b>Bearer token at the edge, scoped Kubernetes RBAC and IRSA underneath — proven with a denied out-of-scope action, not just documented.</div>
-          <div><b>Bounded blast radius</b>Resource limits and namespace quotas cap what the mutating server can create in the first place.</div>
-          <div><b>An honest number</b>3 of 6, not "everyone" — the other three are newer and still reach for raw kubectl.</div>
+          <div><b>Read-only, kept separate</b>Observability lives on its own server, apart from anything that can actually change infrastructure.</div>
+          <div><b>A human still approves</b>The agent can provision on request and draft an incident response — a person signs off before anything mutates.</div>
         </div>
       </div>
     </details>
@@ -537,21 +535,20 @@ footer .sub{color:var(--muted); font-size:1.02rem; max-width:52ch; margin-bottom
     <details class="case">
       <summary>
         <div class="case-head">
-          <div class="tag"><b>SAMSARA</b> · 2024–2025</div>
+          <div class="tag"><b>SAMSARA</b> · 2024–Present</div>
           <h3>EKS: CloudFormation to Terraform, IPv6-primary</h3>
         </div>
         <span class="case-ind" aria-hidden="true"></span>
       </summary>
       <div class="case-body">
-        <p class="ol">The platform's clusters were CloudFormation-managed — not composable, and paying full NAT gateway and public IPv4 fees in every environment. I wrote custom Terraform modules for VPC, EKS, and IAM from scratch, then cut 30 environments over to IPv6-primary private nodes.</p>
+        <p class="ol">Thirty EKS environments were CloudFormation-managed and paying full NAT gateway and public IPv4 fees. I wrote custom Terraform modules for VPC, EKS, and IAM, then moved every environment to IPv6-primary networking.</p>
         <div class="ba">
-          <div class="before"><div class="k">Before</div><div class="v">CloudFormation clusters, full NAT + public IPv4 fees, across 30 environments.</div></div>
-          <div class="after"><div class="k">After</div><div class="v">Terraform parity, IPv6-primary private nodes, ~$70K/yr saved on NAT + public IPv4, zero rollbacks.</div></div>
+          <div class="before"><div class="k">Before</div><div class="v">CloudFormation-managed clusters, full NAT + public IPv4 fees, across 30 environments.</div></div>
+          <div class="after"><div class="k">After</div><div class="v">Terraform-managed, IPv6-primary — $80K+/yr saved on NAT + public IPv4, zero rollbacks.</div></div>
         </div>
         <div class="pts">
-          <div><b>Caught before prod</b>A hardcoded IPv4 allowlist that would have broken on IPv6-only nodes — found in staged validation, fixed to hostname-based DNS.</div>
-          <div><b>OIDC-driven CI</b>GitHub Actions applies through a bootstrapped IAM role. No long-lived AWS keys anywhere.</div>
-          <div><b>Full scope</b>10 product teams × dev/staging/prod, supporting roughly 50 developers.</div>
+          <div><b>Zero rollbacks</b>All 30 environments moved over cleanly — nothing rolled back.</div>
+          <div><b>Built for reuse</b>Custom Terraform modules for VPC, EKS, and IAM, replacing one-off CloudFormation stacks.</div>
         </div>
       </div>
     </details>
@@ -559,21 +556,20 @@ footer .sub{color:var(--muted); font-size:1.02rem; max-width:52ch; margin-bottom
     <details class="case">
       <summary>
         <div class="case-head">
-          <div class="tag"><b>RAMP</b> · 2023</div>
+          <div class="tag"><b>SAMSARA</b> · 2024–Present</div>
           <h3>Cluster Autoscaler to Karpenter</h3>
         </div>
         <span class="case-ind" aria-hidden="true"></span>
       </summary>
       <div class="case-body">
-        <p class="ol">With statically-sized node groups, a load spike meant someone noticing the backlog, picking an instance type, and waiting out a manual resize. I moved the environment to Karpenter, provisioning nodes directly off real pending-pod pressure.</p>
+        <p class="ol">With Cluster Autoscaler, a load spike meant statically-sized node groups and pods sitting pending while someone manually resized. I migrated production clusters to Karpenter, which provisions nodes directly off real pending-pod pressure.</p>
         <div class="ba">
-          <div class="before"><div class="k">Before</div><div class="v">~20–30 minutes of manual node-group resizing during a load spike.</div></div>
-          <div class="after"><div class="k">After</div><div class="v">Under 2 minutes, no page — plus ~15–25% lower steady-state compute spend.</div></div>
+          <div class="before"><div class="k">Before</div><div class="v">~20–30 minutes of pods stuck pending during a load spike.</div></div>
+          <div class="after"><div class="k">After</div><div class="v">Under 2 minutes — no manual resizing.</div></div>
         </div>
         <div class="pts">
-          <div><b>A real spike, measured</b>A ~40–50 pod deploy that would have meant ~20–25 min of resizing cleared in under 2, tracked on a pending-duration dashboard.</div>
-          <div><b>Cost, not just speed</b>Consolidation, bin-packing and a tuned spot mix cut steady-state node count ~20–30%.</div>
-          <div><b>Bounded honestly</b>2 minutes is the ceiling on a cold instance type — the floor is EC2 launch plus kubelet, not Karpenter's decision.</div>
+          <div><b>Production, not a pilot</b>Rolled out across the platform's production Kubernetes clusters.</div>
+          <div><b>Demand-driven</b>Nodes provision off actual pending-pod pressure instead of a static group size.</div>
         </div>
       </div>
     </details>
@@ -590,12 +586,12 @@ footer .sub{color:var(--muted); font-size:1.02rem; max-width:52ch; margin-bottom
     <details class="fleet">
       <summary>Show all 6 <span class="case-ind" aria-hidden="true"></span></summary>
       <div class="pgrid">
-        <div class="pc"><div class="t">SAMSARA</div><h4>EFK stack + Claude Code diagnostics</h4><p>A skill that scans noisy logs for known-shape failures and proposes a hypothesis. Caught a memory-leak/OOMKill pattern in under a minute, saving ~20–25 min on a live incident. Daily use by 4 of 6 engineers.</p></div>
-        <div class="pc"><div class="t">SAMSARA</div><h4>Incident-response agent, autonomy boundary</h4><p>Diagnoses and posts to Slack unprompted; opening a PR is the human checkpoint. Live mutation is blocked at the IAM level, proven by deliberately trying to break it across production accounts.</p></div>
-        <div class="pc"><div class="t">SAMSARA</div><h4>Shared cluster-services layer</h4><p>Stood up cert-manager, external-dns, and the Secrets Manager CSI driver, then migrated 3 app teams off hardcoded hosts, plain K8s Secrets, and manual certs. 100% adoption, zero manual patterns left on main.</p></div>
-        <div class="pc"><div class="t">RAMP</div><h4>Cross-region RDS disaster recovery</h4><p>Terraform-defined AWS Backup with cross-region copy for the business-critical Postgres/Aurora fleet, validated by a real quarterly restore drill: ~30–45 min RTO, ~24h RPO.</p></div>
-        <div class="pc"><div class="t">SAMSARA</div><h4>First SLO + observability stack</h4><p>Prometheus, Grafana and Alertmanager from scratch, and the platform's first SLO: 99.5% over a rolling 28-day window with multi-window burn-rate alerting.</p></div>
-        <div class="pc"><div class="t">RAMP</div><h4>Alerting &amp; on-call ownership</h4><p>Grouping, inhibition and retuned evaluation windows cut Slack alert volume ~60% and false positives from ~25% to under 5%, without the real incident rate moving.</p></div>
+        <div class="pc"><div class="t">SAMSARA</div><h4>TLS, DNS &amp; secrets standardization</h4><p>Standardized 3 app teams onto cert-manager and Secrets Manager CSI, retiring manual certs and hardcoded secrets for good.</p></div>
+        <div class="pc"><div class="t">SAMSARA</div><h4>Agent skills for spec review</h4><p>Built agent skills plus a GitHub Action that catch spec gaps and defects before merge — 300+ caught last quarter, across every PR in 50 repos.</p></div>
+        <div class="pc"><div class="t">RAMP</div><h4>Cross-region RDS disaster recovery</h4><p>Terraform-defined AWS Backup with cross-region copy for the business-critical Aurora PostgreSQL fleet, validated to a 30–45 min RTO through quarterly restore drills with automated checks.</p></div>
+        <div class="pc"><div class="t">RAMP</div><h4>Vault dynamic secrets</h4><p>Moved 65+ static AWS credentials out of CI/CD onto HashiCorp Vault dynamic secrets via GitHub OIDC — credential lifetime cut to a 20-minute TTL.</p></div>
+        <div class="pc"><div class="t">RAMP</div><h4>Datadog to self-managed Prometheus/Grafana</h4><p>Replaced Datadog with self-managed Prometheus and Grafana for non-critical environments, cutting monitoring spend by ~$100K/yr.</p></div>
+        <div class="pc"><div class="t">RAMP</div><h4>Alerting &amp; on-call tuning</h4><p>Retuned alert routing and thresholds — cut noise ~60% (40–50 a week down to 15–20) without losing real incident detection.</p></div>
       </div>
     </details>
   </div>
@@ -613,9 +609,9 @@ footer .sub{color:var(--muted); font-size:1.02rem; max-width:52ch; margin-bottom
       </div>
       <div class="about-body">
         <h3>Fundamentals, plus the layer on top.</h3>
-        <p>I'm a platform engineer with about five years in cloud infrastructure: from building Ramp's first production SLO to running Samsara's 30-environment EKS platform. Deep in AWS, Kubernetes and Terraform, with CKA, CKAD, Terraform Associate and AWS SAA behind it.</p>
+        <p>I'm a platform engineer with about five years in cloud infrastructure: from tuning alerting and DR at Ramp to running Samsara's 30-environment EKS platform. Deep in AWS, Kubernetes and Terraform, with CKA, CKAD, Terraform Associate and AWS SAA behind it.</p>
         <p>The job, as I see it, is turning <b>fragile and manual</b> into <b>boring, documented and self-serve</b>, so infrastructure is reliable enough that nobody upstream has to think about it.</p>
-        <p>I work AI-first, with the engineering discipline behind it. Every agent task starts in plan mode with explicit checkpoints, my repos carry <b>CLAUDE.md/AGENTS.md</b> context, and I build reusable skills instead of re-typing prompts.</p>
+        <p>I work AI-first, with the engineering discipline behind it. My repos carry <b>CLAUDE.md/AGENTS.md</b> context, I build reusable agent skills instead of re-typing prompts, and I use both <b>Claude Code and Codex</b> for infrastructure and deployment work.</p>
         <p>Agents get scoped, read-mostly credentials. Production access is a PR away, never a direct write. The agent moves fast; I’m still the one accountable for what merges.</p>
         <div class="quote">"Hiring one AI-fluent platform engineer isn't buying headcount — it's buying <span>leverage</span>. Every workflow I automate for myself, I can build for the team."</div>
       </div>
@@ -664,18 +660,18 @@ footer .sub{color:var(--muted); font-size:1.02rem; max-width:52ch; margin-bottom
   var W = COLS*TILE, H = ROWS*TILE;
 
   var SKILLS = [
-    {c:3,  r:1, id:'aws',    name:'AWS',            note:'IAM, RDS/Aurora, and Secrets Manager — plus the EKS IPv6 cutover that saved ~$70K/yr on NAT + public IPv4.'},
+    {c:3,  r:1, id:'aws',    name:'AWS',            note:'EC2, VPC, IAM, S3, RDS, Lambda, EKS — plus the IPv6 cutover that saved $80K+/yr on NAT + public IPv4.'},
     {c:17, r:1, id:'k8s',    name:'Kubernetes',     note:'30-environment CloudFormation → Terraform migration; Karpenter cut pending-pod wait under 2 min.'},
-    {c:10, r:3, id:'docker', name:'Docker',         note:'Containerized a backend end to end: GitHub Actions build → ECR push → Helm deploy.'},
-    {c:10, r:7, id:'tf',     name:'Terraform',      note:'Custom EKS and IAM modules, S3-native state locking, OIDC-driven applies, cross-region RDS DR.'},
-    {c:3,  r:9, id:'gha',    name:'GitHub Actions', note:'OIDC-authenticated Terraform applies, build→ECR→Helm pipelines, AMI build/apply/health-check.'},
-    {c:17, r:9, id:'claude', name:'Claude Code',    note:'Three production skills in real use: EFK log diagnostics, incident-response agent, MCP layer.'}
+    {c:10, r:3, id:'docker', name:'Docker',         note:'Containerizes services across the platform, paired with Helm and ArgoCD for GitOps delivery to EKS.'},
+    {c:10, r:7, id:'tf',     name:'Terraform',      note:'Custom EKS and IAM modules across 30 environments; cross-region Aurora DR with Terraform-defined AWS Backup.'},
+    {c:3,  r:9, id:'gha',    name:'GitHub Actions', note:'A GitHub Action catching 300+ spec gaps before merge, plus OIDC-authenticated Vault secrets — no long-lived AWS keys.'},
+    {c:17, r:9, id:'claude', name:'Claude Code',    note:'A least-privilege MCP platform in real use: read-only observability, on-request provisioning, human-approved incident response.'}
   ];
 
   var GHOSTS = [
-    {c:9,  r:5, color:'#FF6B8A', label:'OOMKill',        fact:'Memory-leak OOMKill pattern — the EFK diagnostic skill flagged it in under a minute, saving ~20–25 min of log-diving.'},
-    {c:11, r:5, color:'#7CE0C0', label:'Alert storm',    fact:'One root cause fanning out into 4–5 alerts — grouping and inhibition cut Slack noise ~60%, false positives to under 5%.'},
-    {c:10, r:5, color:'#C79BFF', label:'Manual sprawl',  fact:'Manual TLS, hardcoded DNS, plain K8s Secrets across 3 app teams — cut over to cert-manager, external-dns, Secrets Manager CSI.'}
+    {c:9,  r:5, color:'#FF6B8A', label:'Load spike',    fact:'Pods stuck pending under Cluster Autoscaler — moved to Karpenter, wait dropped from ~20–30 min to under 2.'},
+    {c:11, r:5, color:'#7CE0C0', label:'Alert storm',    fact:'Retuned alert routing and thresholds — cut noise ~60%, from 40–50 a week down to 15–20, real incidents still caught.'},
+    {c:10, r:5, color:'#C79BFF', label:'Manual sprawl',  fact:'Manual TLS certs and hardcoded secrets across 3 app teams — standardized onto cert-manager and Secrets Manager CSI.'}
   ];
 
   var ICONS = {
