@@ -138,6 +138,7 @@ h1.headline{
 h1.headline em{font-style:normal; color:var(--pellet); position:relative; white-space:nowrap;}
 .lede{font-size:clamp(1.02rem,1.35vw,1.16rem); color:var(--muted); max-width:60ch; margin-bottom:38px;}
 .lede b{color:var(--ink); font-weight:500;}
+.tool-ico{width:.95em; height:.95em; vertical-align:-0.16em; margin:0 .05em 0 .2em; color:var(--cyan); flex:none;}
 .cta-row{display:flex; gap:13px; flex-wrap:wrap; align-items:center;}
 .btn{
   font-family:var(--mono); font-size:13px; padding:14px 24px; border-radius:100px;
@@ -229,7 +230,7 @@ section.blk{padding:104px 0; border-bottom:1px solid var(--line);}
   font-family:var(--mono); border:1px solid var(--line-2); border-bottom-width:2px;
   padding:1px 6px; border-radius:4px; color:var(--muted); font-size:11px;
 }
-.skills-grid{display:grid; grid-template-columns:repeat(6,1fr); gap:13px; margin-top:26px;}
+.skills-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(148px, 1fr)); gap:13px; margin-top:26px;}
 .sk{
   border:1px solid var(--line); border-radius:13px; padding:17px 15px; background:var(--surface);
   transition:.4s cubic-bezier(.2,.8,.2,1); position:relative; overflow:hidden;
@@ -245,8 +246,8 @@ section.blk{padding:104px 0; border-bottom:1px solid var(--line);}
 .sk .nm{font-family:var(--display); font-weight:700; font-size:15px; margin-bottom:9px; letter-spacing:-.01em;}
 .sk .dt{font-size:13px; color:var(--muted); line-height:1.55; opacity:.35; transition:opacity .4s;}
 .sk.lit .dt{opacity:1;}
-@media(max-width:1050px){ .skills-grid{grid-template-columns:repeat(3,1fr);} }
-@media(max-width:660px){ .skills-grid{grid-template-columns:repeat(2,1fr);} .board-wrap{padding:14px 10px;} }
+
+@media(max-width:660px){ .board-wrap{padding:14px 10px;} }
 
 /* ---------- experience ---------- */
 .role{display:grid; grid-template-columns:270px 1fr; gap:44px; padding:40px 0; border-top:1px solid var(--line);}
@@ -383,7 +384,7 @@ footer .sub{color:var(--muted); font-size:1.02rem; max-width:52ch; margin-bottom
         <span>HIGH SCORE <i>ZERO ROLLBACKS</i></span>
       </div>
       <h1 class="headline">I run production. Then I teach <em>agents</em> to run it with me.</h1>
-      <p class="lede">Platform engineer across <b>AWS, Kubernetes and Terraform</b>, with five years spent turning fragile, manual infrastructure into boring, self-serve platforms. More recently I've been building the agentic layer on top of it — custom agent skills and MCP integrations across <b>Claude Code and Codex</b> — and holding it to the same review standard as any production change.</p>
+      <p class="lede">Platform engineer across <b>AWS, Kubernetes and Terraform</b>, with five years spent turning fragile, manual infrastructure into boring, self-serve platforms. More recently I've been building the agentic layer on top of it — custom agent skills and MCP integrations across <b>Claude Code<svg class="tool-ico" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="m3.127 10.604 3.135-1.76.053-.153-.053-.085H6.11l-.525-.032-1.791-.048-1.554-.065-1.505-.08-.38-.081L0 7.832l.036-.234.32-.214.455.04 1.009.069 1.513.105 1.097.064 1.626.17h.259l.036-.105-.089-.065-.068-.064-1.566-1.062-1.695-1.121-.887-.646-.48-.327-.243-.306-.104-.67.435-.48.585.04.15.04.593.456 1.267.981 1.654 1.218.242.202.097-.068.012-.049-.109-.181-.9-1.626-.96-1.655-.428-.686-.113-.411a2 2 0 0 1-.068-.484l.496-.674L4.446 0l.662.089.279.242.411.94.666 1.48 1.033 2.014.302.597.162.553.06.17h.105v-.097l.085-1.134.157-1.392.154-1.792.052-.504.25-.605.497-.327.387.186.319.456-.045.294-.19 1.23-.37 1.93-.243 1.29h.142l.161-.16.654-.868 1.097-1.372.484-.545.565-.601.363-.287h.686l.505.751-.226.775-.707.895-.585.759-.839 1.13-.524.904.048.072.125-.012 1.897-.403 1.024-.186 1.223-.21.553.258.06.263-.218.536-1.307.323-1.533.307-2.284.54-.028.02.032.04 1.029.098.44.024h1.077l2.005.15.525.346.315.424-.053.323-.807.411-3.631-.863-.872-.218h-.12v.073l.726.71 1.331 1.202 1.667 1.55.084.383-.214.302-.226-.032-1.464-1.101-.565-.497-1.28-1.077h-.084v.113l.295.432 1.557 2.34.08.718-.112.234-.404.141-.444-.08-.911-1.28-.94-1.44-.759-1.291-.093.053-.448 4.821-.21.246-.484.186-.403-.307-.214-.496.214-.98.258-1.28.21-1.016.19-1.263.112-.42-.008-.028-.092.012-.953 1.307-1.448 1.957-1.146 1.227-.274.109-.477-.247.045-.44.266-.39 1.586-2.018.956-1.25.617-.723-.004-.105h-.036l-4.212 2.736-.75.096-.324-.302.04-.496.154-.162 1.267-.871z"/></svg> and Codex<svg class="tool-ico" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M14.949 6.547a3.94 3.94 0 0 0-.348-3.273 4.11 4.11 0 0 0-4.4-1.934A4.1 4.1 0 0 0 8.423.2 4.15 4.15 0 0 0 6.305.086a4.1 4.1 0 0 0-1.891.948 4.04 4.04 0 0 0-1.158 1.753 4.1 4.1 0 0 0-1.563.679A4 4 0 0 0 .554 4.72a3.99 3.99 0 0 0 .502 4.731 3.94 3.94 0 0 0 .346 3.274 4.11 4.11 0 0 0 4.402 1.933c.382.425.852.764 1.377.995.526.231 1.095.35 1.67.346 1.78.002 3.358-1.132 3.901-2.804a4.1 4.1 0 0 0 1.563-.68 4 4 0 0 0 1.14-1.253 3.99 3.99 0 0 0-.506-4.716m-6.097 8.406a3.05 3.05 0 0 1-1.945-.694l.096-.054 3.23-1.838a.53.53 0 0 0 .265-.455v-4.49l1.366.778q.02.011.025.035v3.722c-.003 1.653-1.361 2.992-3.037 2.996m-6.53-2.75a2.95 2.95 0 0 1-.36-2.01l.095.057L5.29 12.09a.53.53 0 0 0 .527 0l3.949-2.246v1.555a.05.05 0 0 1-.022.041L6.473 13.3c-1.454.826-3.311.335-4.15-1.098m-.85-6.94A3.02 3.02 0 0 1 3.07 3.949v3.785a.51.51 0 0 0 .262.451l3.93 2.237-1.366.779a.05.05 0 0 1-.048 0L2.585 9.342a2.98 2.98 0 0 1-1.113-4.094zm11.216 2.571L8.747 5.576l1.362-.776a.05.05 0 0 1 .048 0l3.265 1.86a3 3 0 0 1 1.173 1.207 2.96 2.96 0 0 1-.27 3.2 3.05 3.05 0 0 1-1.36.997V8.279a.52.52 0 0 0-.276-.445m1.36-2.015-.097-.057-3.226-1.855a.53.53 0 0 0-.53 0L6.249 6.153V4.598a.04.04 0 0 1 .019-.04L9.533 2.7a3.07 3.07 0 0 1 3.257.139c.474.325.843.778 1.066 1.303.223.526.289 1.103.191 1.664zM5.503 8.575 4.139 7.8a.05.05 0 0 1-.026-.037V4.049c0-.57.166-1.127.476-1.607s.752-.864 1.275-1.105a3.08 3.08 0 0 1 3.234.41l-.096.054-3.23 1.838a.53.53 0 0 0-.265.455zm.742-1.577 1.758-1 1.762 1v2l-1.755 1-1.762-1z"/></svg></b> — and holding it to the same review standard as any production change.</p>
       <div class="cta-row">
         <a href="#arcade" class="btn btn-p">Play the stack ▸</a>
         <a href="#work" class="btn btn-g">Read the case studies</a>
@@ -439,7 +440,7 @@ footer .sub{color:var(--muted); font-size:1.02rem; max-width:52ch; margin-bottom
     <div class="cabinet">
       <div class="cab-top">
         <div class="grp">
-          <span>STACK <b id="hudSkills">0/6</b></span>
+          <span>STACK <b id="hudSkills">0/7</b></span>
           <span>INCIDENTS <b id="hudInc">0</b></span>
         </div>
         <div class="grp">
@@ -611,7 +612,7 @@ footer .sub{color:var(--muted); font-size:1.02rem; max-width:52ch; margin-bottom
         <h3>Fundamentals, plus the layer on top.</h3>
         <p>I'm a platform engineer with about five years in cloud infrastructure: from tuning alerting and DR at Ramp to running Samsara's 30-environment EKS platform. Deep in AWS, Kubernetes and Terraform, with CKA, CKAD, Terraform Associate and AWS SAA behind it.</p>
         <p>The job, as I see it, is turning <b>fragile and manual</b> into <b>boring, documented and self-serve</b>, so infrastructure is reliable enough that nobody upstream has to think about it.</p>
-        <p>I work AI-first, with the engineering discipline behind it. My repos carry <b>CLAUDE.md/AGENTS.md</b> context, I build reusable agent skills instead of re-typing prompts, and I use both <b>Claude Code and Codex</b> for infrastructure and deployment work.</p>
+        <p>I work AI-first, with the engineering discipline behind it. My repos carry <b>CLAUDE.md/AGENTS.md</b> context, I build reusable agent skills instead of re-typing prompts, and I use both <b>Claude Code<svg class="tool-ico" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="m3.127 10.604 3.135-1.76.053-.153-.053-.085H6.11l-.525-.032-1.791-.048-1.554-.065-1.505-.08-.38-.081L0 7.832l.036-.234.32-.214.455.04 1.009.069 1.513.105 1.097.064 1.626.17h.259l.036-.105-.089-.065-.068-.064-1.566-1.062-1.695-1.121-.887-.646-.48-.327-.243-.306-.104-.67.435-.48.585.04.15.04.593.456 1.267.981 1.654 1.218.242.202.097-.068.012-.049-.109-.181-.9-1.626-.96-1.655-.428-.686-.113-.411a2 2 0 0 1-.068-.484l.496-.674L4.446 0l.662.089.279.242.411.94.666 1.48 1.033 2.014.302.597.162.553.06.17h.105v-.097l.085-1.134.157-1.392.154-1.792.052-.504.25-.605.497-.327.387.186.319.456-.045.294-.19 1.23-.37 1.93-.243 1.29h.142l.161-.16.654-.868 1.097-1.372.484-.545.565-.601.363-.287h.686l.505.751-.226.775-.707.895-.585.759-.839 1.13-.524.904.048.072.125-.012 1.897-.403 1.024-.186 1.223-.21.553.258.06.263-.218.536-1.307.323-1.533.307-2.284.54-.028.02.032.04 1.029.098.44.024h1.077l2.005.15.525.346.315.424-.053.323-.807.411-3.631-.863-.872-.218h-.12v.073l.726.71 1.331 1.202 1.667 1.55.084.383-.214.302-.226-.032-1.464-1.101-.565-.497-1.28-1.077h-.084v.113l.295.432 1.557 2.34.08.718-.112.234-.404.141-.444-.08-.911-1.28-.94-1.44-.759-1.291-.093.053-.448 4.821-.21.246-.484.186-.403-.307-.214-.496.214-.98.258-1.28.21-1.016.19-1.263.112-.42-.008-.028-.092.012-.953 1.307-1.448 1.957-1.146 1.227-.274.109-.477-.247.045-.44.266-.39 1.586-2.018.956-1.25.617-.723-.004-.105h-.036l-4.212 2.736-.75.096-.324-.302.04-.496.154-.162 1.267-.871z"/></svg> and Codex<svg class="tool-ico" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M14.949 6.547a3.94 3.94 0 0 0-.348-3.273 4.11 4.11 0 0 0-4.4-1.934A4.1 4.1 0 0 0 8.423.2 4.15 4.15 0 0 0 6.305.086a4.1 4.1 0 0 0-1.891.948 4.04 4.04 0 0 0-1.158 1.753 4.1 4.1 0 0 0-1.563.679A4 4 0 0 0 .554 4.72a3.99 3.99 0 0 0 .502 4.731 3.94 3.94 0 0 0 .346 3.274 4.11 4.11 0 0 0 4.402 1.933c.382.425.852.764 1.377.995.526.231 1.095.35 1.67.346 1.78.002 3.358-1.132 3.901-2.804a4.1 4.1 0 0 0 1.563-.68 4 4 0 0 0 1.14-1.253 3.99 3.99 0 0 0-.506-4.716m-6.097 8.406a3.05 3.05 0 0 1-1.945-.694l.096-.054 3.23-1.838a.53.53 0 0 0 .265-.455v-4.49l1.366.778q.02.011.025.035v3.722c-.003 1.653-1.361 2.992-3.037 2.996m-6.53-2.75a2.95 2.95 0 0 1-.36-2.01l.095.057L5.29 12.09a.53.53 0 0 0 .527 0l3.949-2.246v1.555a.05.05 0 0 1-.022.041L6.473 13.3c-1.454.826-3.311.335-4.15-1.098m-.85-6.94A3.02 3.02 0 0 1 3.07 3.949v3.785a.51.51 0 0 0 .262.451l3.93 2.237-1.366.779a.05.05 0 0 1-.048 0L2.585 9.342a2.98 2.98 0 0 1-1.113-4.094zm11.216 2.571L8.747 5.576l1.362-.776a.05.05 0 0 1 .048 0l3.265 1.86a3 3 0 0 1 1.173 1.207 2.96 2.96 0 0 1-.27 3.2 3.05 3.05 0 0 1-1.36.997V8.279a.52.52 0 0 0-.276-.445m1.36-2.015-.097-.057-3.226-1.855a.53.53 0 0 0-.53 0L6.249 6.153V4.598a.04.04 0 0 1 .019-.04L9.533 2.7a3.07 3.07 0 0 1 3.257.139c.474.325.843.778 1.066 1.303.223.526.289 1.103.191 1.664zM5.503 8.575 4.139 7.8a.05.05 0 0 1-.026-.037V4.049c0-.57.166-1.127.476-1.607s.752-.864 1.275-1.105a3.08 3.08 0 0 1 3.234.41l-.096.054-3.23 1.838a.53.53 0 0 0-.265.455zm.742-1.577 1.758-1 1.762 1v2l-1.755 1-1.762-1z"/></svg></b> for infrastructure and deployment work.</p>
         <p>Agents get scoped, read-mostly credentials. Production access is a PR away, never a direct write. The agent moves fast; I’m still the one accountable for what merges.</p>
         <div class="quote">"Hiring one AI-fluent platform engineer isn't buying headcount — it's buying <span>leverage</span>. Every workflow I automate for myself, I can build for the team."</div>
       </div>
@@ -665,7 +666,8 @@ footer .sub{color:var(--muted); font-size:1.02rem; max-width:52ch; margin-bottom
     {c:10, r:3, id:'docker', name:'Docker',         note:'Containerizes services across the platform, paired with Helm and ArgoCD for GitOps delivery to EKS.'},
     {c:10, r:7, id:'tf',     name:'Terraform',      note:'Custom EKS and IAM modules across 30 environments; cross-region Aurora DR with Terraform-defined AWS Backup.'},
     {c:3,  r:9, id:'gha',    name:'GitHub Actions', note:'A GitHub Action catching 300+ spec gaps before merge, plus OIDC-authenticated Vault secrets — no long-lived AWS keys.'},
-    {c:17, r:9, id:'claude', name:'Claude Code',    note:'A least-privilege MCP platform in real use: read-only observability, on-request provisioning, human-approved incident response.'}
+    {c:17, r:9, id:'claude', name:'Claude Code',    note:'A least-privilege MCP platform in real use: read-only observability, on-request provisioning, human-approved incident response.'},
+    {c:14, r:9, id:'codex',  name:'Codex',           note:'Runs alongside Claude Code on infrastructure and deployment work — same agent-skill workflow, same review bar before anything ships.'}
   ];
 
   var GHOSTS = [
@@ -680,7 +682,8 @@ footer .sub{color:var(--muted); font-size:1.02rem; max-width:52ch; margin-bottom
     docker:'<rect x="3.4" y="10" width="3.1" height="3.1" stroke="currentColor" stroke-width="1.2" fill="none"/><rect x="7.2" y="10" width="3.1" height="3.1" stroke="currentColor" stroke-width="1.2" fill="none"/><rect x="11" y="10" width="3.1" height="3.1" stroke="currentColor" stroke-width="1.2" fill="none"/><rect x="7.2" y="6.4" width="3.1" height="3.1" stroke="currentColor" stroke-width="1.2" fill="none"/><path d="M1.6 13.9h14.2c.9 2 .2 4.3-1.4 5.5-1.5 1.1-3.6 1.4-5.6 1.4-3.6 0-6.6-1.7-7.4-4.6-.2-.8-.2-1.6.2-2.3Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M16.2 12.4c1.3-.9 2.6-.7 3.4-.2.4-1.4 1.7-1.9 2.6-1.7" stroke="currentColor" stroke-width="1.3" fill="none" stroke-linecap="round"/>',
     tf:'<path d="M9.3 3.2v5.1l4.4 2.6V5.8Z" fill="currentColor" opacity=".55"/><path d="M14.4 5.8v5.1l4.4-2.6V3.2Z" fill="currentColor"/><path d="M9.3 9.2v5.1l4.4 2.6v-5.1Z" fill="currentColor"/><path d="M9.3 15.4v5.1l4.4 2.6v-5.1Z" fill="currentColor" opacity=".55"/>',
     gha:'<circle cx="12" cy="12" r="2.6" fill="currentColor"/><path d="M20.4 13a8.6 8.6 0 1 1-2.2-6.6" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M18.7 2.6v4.2h-4.2" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
-    claude:'<path d="M12 1.8 14.5 9.5 22.2 12 14.5 14.5 12 22.2 9.5 14.5 1.8 12 9.5 9.5Z" fill="currentColor"/>'
+    claude:'<svg x="2" y="2" width="20" height="20" viewBox="0 0 16 16" fill="currentColor"><path d="m3.127 10.604 3.135-1.76.053-.153-.053-.085H6.11l-.525-.032-1.791-.048-1.554-.065-1.505-.08-.38-.081L0 7.832l.036-.234.32-.214.455.04 1.009.069 1.513.105 1.097.064 1.626.17h.259l.036-.105-.089-.065-.068-.064-1.566-1.062-1.695-1.121-.887-.646-.48-.327-.243-.306-.104-.67.435-.48.585.04.15.04.593.456 1.267.981 1.654 1.218.242.202.097-.068.012-.049-.109-.181-.9-1.626-.96-1.655-.428-.686-.113-.411a2 2 0 0 1-.068-.484l.496-.674L4.446 0l.662.089.279.242.411.94.666 1.48 1.033 2.014.302.597.162.553.06.17h.105v-.097l.085-1.134.157-1.392.154-1.792.052-.504.25-.605.497-.327.387.186.319.456-.045.294-.19 1.23-.37 1.93-.243 1.29h.142l.161-.16.654-.868 1.097-1.372.484-.545.565-.601.363-.287h.686l.505.751-.226.775-.707.895-.585.759-.839 1.13-.524.904.048.072.125-.012 1.897-.403 1.024-.186 1.223-.21.553.258.06.263-.218.536-1.307.323-1.533.307-2.284.54-.028.02.032.04 1.029.098.44.024h1.077l2.005.15.525.346.315.424-.053.323-.807.411-3.631-.863-.872-.218h-.12v.073l.726.71 1.331 1.202 1.667 1.55.084.383-.214.302-.226-.032-1.464-1.101-.565-.497-1.28-1.077h-.084v.113l.295.432 1.557 2.34.08.718-.112.234-.404.141-.444-.08-.911-1.28-.94-1.44-.759-1.291-.093.053-.448 4.821-.21.246-.484.186-.403-.307-.214-.496.214-.98.258-1.28.21-1.016.19-1.263.112-.42-.008-.028-.092.012-.953 1.307-1.448 1.957-1.146 1.227-.274.109-.477-.247.045-.44.266-.39 1.586-2.018.956-1.25.617-.723-.004-.105h-.036l-4.212 2.736-.75.096-.324-.302.04-.496.154-.162 1.267-.871z"/></svg>',
+    codex:'<svg x="2" y="2" width="20" height="20" viewBox="0 0 16 16" fill="currentColor"><path d="M14.949 6.547a3.94 3.94 0 0 0-.348-3.273 4.11 4.11 0 0 0-4.4-1.934A4.1 4.1 0 0 0 8.423.2 4.15 4.15 0 0 0 6.305.086a4.1 4.1 0 0 0-1.891.948 4.04 4.04 0 0 0-1.158 1.753 4.1 4.1 0 0 0-1.563.679A4 4 0 0 0 .554 4.72a3.99 3.99 0 0 0 .502 4.731 3.94 3.94 0 0 0 .346 3.274 4.11 4.11 0 0 0 4.402 1.933c.382.425.852.764 1.377.995.526.231 1.095.35 1.67.346 1.78.002 3.358-1.132 3.901-2.804a4.1 4.1 0 0 0 1.563-.68 4 4 0 0 0 1.14-1.253 3.99 3.99 0 0 0-.506-4.716m-6.097 8.406a3.05 3.05 0 0 1-1.945-.694l.096-.054 3.23-1.838a.53.53 0 0 0 .265-.455v-4.49l1.366.778q.02.011.025.035v3.722c-.003 1.653-1.361 2.992-3.037 2.996m-6.53-2.75a2.95 2.95 0 0 1-.36-2.01l.095.057L5.29 12.09a.53.53 0 0 0 .527 0l3.949-2.246v1.555a.05.05 0 0 1-.022.041L6.473 13.3c-1.454.826-3.311.335-4.15-1.098m-.85-6.94A3.02 3.02 0 0 1 3.07 3.949v3.785a.51.51 0 0 0 .262.451l3.93 2.237-1.366.779a.05.05 0 0 1-.048 0L2.585 9.342a2.98 2.98 0 0 1-1.113-4.094zm11.216 2.571L8.747 5.576l1.362-.776a.05.05 0 0 1 .048 0l3.265 1.86a3 3 0 0 1 1.173 1.207 2.96 2.96 0 0 1-.27 3.2 3.05 3.05 0 0 1-1.36.997V8.279a.52.52 0 0 0-.276-.445m1.36-2.015-.097-.057-3.226-1.855a.53.53 0 0 0-.53 0L6.249 6.153V4.598a.04.04 0 0 1 .019-.04L9.533 2.7a3.07 3.07 0 0 1 3.257.139c.474.325.843.778 1.066 1.303.223.526.289 1.103.191 1.664zM5.503 8.575 4.139 7.8a.05.05 0 0 1-.026-.037V4.049c0-.57.166-1.127.476-1.607s.752-.864 1.275-1.105a3.08 3.08 0 0 1 3.234.41l-.096.054-3.23 1.838a.53.53 0 0 0-.265.455zm.742-1.577 1.758-1 1.762 1v2l-1.755 1-1.762-1z"/></svg>'
   };
 
   /* ---------- build skill cards ---------- */
@@ -818,7 +821,7 @@ footer .sub{color:var(--muted); font-size:1.02rem; max-width:52ch; margin-bottom
         eatenSkills[s.id] = 1;
         var el = document.getElementById('sk-' + s.id);
         if(el) el.classList.add('lit');
-        hudSkills.textContent = Object.keys(eatenSkills).length + '/6';
+        hudSkills.textContent = Object.keys(eatenSkills).length + '/' + SKILLS.length;
         showToast('<b>' + s.name + '</b> — ' + s.note);
       }
     }
@@ -1080,7 +1083,7 @@ footer .sub{color:var(--muted); font-size:1.02rem; max-width:52ch; margin-bottom
         eatenSkills[s.id] = 1;
         var el = document.getElementById('sk-'+s.id); if(el) el.classList.add('lit');
       });
-      hudSkills.textContent = '6/6';
+      hudSkills.textContent = SKILLS.length + '/' + SKILLS.length;
       badge.textContent = 'STATIC';
       footHint.textContent = 'motion reduced';
       if(modeHint) modeHint.style.display = 'none';
