@@ -1,0 +1,5 @@
+Part of Samsara's 6-person Platform Engineering team supporting 50+ developers, building the cloud infrastructure and tooling that keeps production reliable, scalable, and easy to operate.
+
+I led the migration of 30 EKS environments from CloudFormation to Terraform and moved them to IPv6-primary networking, eliminating NAT gateway and public IPv4 costs and saving $80K+/year with zero rollbacks. I also migrated production Kubernetes clusters from Cluster Autoscaler to Karpenter, cutting load-spike pod scheduling from ~20–30 minutes to under 2 minutes.
+
+I've also focused on making the platform more secure and increasingly AI-native. I standardized TLS, DNS, and secrets management across 3 app teams using cert-manager and Secrets Manager CSI, retiring manual certificates and hardcoded secrets. On the AI side, I built a least-privilege MCP platform for Claude Code with read-only observability, on-demand infrastructure provisioning, and human-approved incident response. I also built agent skills and a GitHub Action that have caught 300+ specification gaps and defects before merge across 50 repos.
